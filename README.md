@@ -1,85 +1,386 @@
-# NexusERP — Enterprise Resource Planning System
+# 🚀 NexusERP
 
-A production-grade ERP frontend built with React 19, React Router, React Hook Form,
-Chart.js, and Bootstrap 5's grid system — styled to match modern enterprise ERPs
-(Oracle Fusion, SAP Fiori, Zoho Books, Odoo Enterprise).
+> **Enterprise-Grade ERP Management System built with React.js**
 
-## Getting Started
+A modern, scalable, and production-ready Enterprise Resource Planning (ERP) frontend inspired by **Oracle Fusion**, **SAP Fiori**, **Microsoft Dynamics 365**, **Zoho Books**, and **Odoo Enterprise**.
 
-```bash
-npm install
-npm run dev       # http://localhost:5173
-npm run build      # production build to /dist
-npm run preview    # preview the production build
-```
+NexusERP is designed using a modular architecture with reusable UI components, config-driven CRUD modules, responsive dashboards, and enterprise development practices. It is fully prepared for integration with a Spring Boot REST API and JWT authentication.
 
-**Demo login** (shown on the login screen):
-- `admin@nexuserp.com` / `admin123` — Administrator
-- `sales@nexuserp.com` / `sales123` — Sales Manager
+---
 
-## Architecture
+## ✨ Key Highlights
+
+- 🏢 Enterprise-grade modular architecture
+- 📊 Professional analytics dashboard
+- 📦 Config-driven CRUD engine
+- ⚡ High-performance reusable components
+- 🔒 JWT Authentication Ready
+- 📱 Fully responsive design
+- 📈 Interactive charts & reports
+- 🎨 Modern Blue & White enterprise UI
+- 🔄 Backend integration ready
+- 🛠 Easily scalable and maintainable
+
+---
+
+# 📸 Preview
+
+> Dashboard screenshots, module previews, and GIF demonstrations will be added soon.
+
+---
+
+# 🚀 Features
+
+## 📊 Dashboard
+
+- KPI Cards
+- Revenue Analytics
+- Sales Overview
+- Inventory Summary
+- Profit & Loss Snapshot
+- Low Stock Alerts
+- Recent Orders
+- Recent Activities
+- Calendar Widget
+- Quick Actions
+
+---
+
+## 🏢 Master Modules
+
+- Country
+- State
+- City
+- Company
+- Branch
+- Department
+- Designation
+- Employee
+- Customer
+- Supplier
+- Product Category
+- Product
+- Warehouse
+- Unit
+- Tax
+- Currency
+- Bank
+- Transport
+- Expense Category
+- Payment Mode
+
+---
+
+## 💼 Transaction Modules
+
+- Quotation
+- Sales Order
+- Sales Invoice
+- Purchase Order
+- Purchase Invoice
+- Delivery Challan
+- Goods Receipt
+- Stock Transfer
+- Stock Adjustment
+- Payment In
+- Payment Out
+- Expenses
+- Sales Return
+- Purchase Return
+
+---
+
+## 📦 Inventory
+
+- Product Management
+- Warehouse Management
+- Stock Transfer
+- Stock Adjustment
+- Low Stock Alerts
+- Barcode Ready
+- Batch & Serial Number Ready
+
+---
+
+## 👨‍💼 Human Resources
+
+- Employee Management
+- Attendance
+- Leave
+- Payroll
+
+---
+
+## 🤝 CRM
+
+- Leads
+- Contacts
+- Customer Management
+- Follow-up Ready
+
+---
+
+## 💰 Finance
+
+- Ledger
+- Cash Book
+- Bank Book
+- Journal
+- Profit & Loss
+- Balance Sheet
+
+---
+
+## 📈 Reports
+
+- Sales Reports
+- Purchase Reports
+- Inventory Reports
+- Customer Reports
+- Supplier Reports
+- Employee Reports
+- Dashboard Analytics
+
+---
+
+# 🛠 Tech Stack
+
+### Frontend
+
+- React 19
+- React Router DOM
+- JavaScript (ES6+)
+- Bootstrap 5
+- React Hook Form
+- Context API
+- Chart.js
+- Axios
+- React Icons
+
+### Backend (Ready for Integration)
+
+- Spring Boot
+- Spring Security
+- JWT Authentication
+- REST APIs
+
+### Database
+
+- MySQL
+
+### Cloud & DevOps
+
+- AWS EC2
+- AWS S3
+- Docker
+- Jenkins
+- GitHub Actions
+
+---
+
+# 🏗 Project Architecture
 
 ```
 src/
-  layouts/MainLayout/   Navbar, Sidebar, PageHeader, MainLayout shell
-  components/ui/        Reusable UI kit (Button, Input, DataTable, Modal, ...)
-  components/           ProtectedRoute, ErrorBoundary
-  context/               AuthContext, DataContext, ToastContext, UIContext
-  hooks/                 useDataTable, useLocalStorage
-  constants/             menu.js, masterConfigs.js, transactionConfigs.js,
-                         extraConfigs.js, seedData.js
-  features/              dashboard, masters, transactions, inventory,
-                         finance, reports, hr/crm (via extraConfigs), settings, auth
-  routes/                AppRoutes.jsx (lazy-loaded routes)
-  utils/                 validators, export (CSV/Excel/PDF/print), helpers
+│
+├── app/
+├── assets/
+├── components/
+│   ├── ui/
+│   ├── layouts/
+│   └── common/
+│
+├── context/
+├── features/
+├── hooks/
+├── routes/
+├── services/
+├── styles/
+├── utils/
+├── constants/
+└── App.jsx
 ```
 
-### Why config-driven modules?
+---
 
-Rather than hand-coding ~40 nearly-identical CRUD pages (one per Master +
-Transaction module), two generic engines read declarative config objects:
+# 🧩 Core Architecture
 
-- **`MasterModulePage.jsx`** + **`masterConfigs.js`** / **`extraConfigs.js`**
-  power all 20 Master modules (Country, Product, Customer, ...) plus the
-  CRM/HR simple-list modules (Leads, Contacts, Attendance, Leave, Payroll).
-  Adding a 21st master is a config entry, not a new page.
-- **`TransactionModulePage.jsx`** + **`transactionConfigs.js`** power all 14
-  transaction types (Quotation → Returns) with line items, tax calculation,
-  and running totals.
+NexusERP uses a **config-driven architecture** instead of creating separate CRUD pages for every module.
 
-Every module gets full working Add / Edit / View / Delete / Search / Sort /
-Pagination / Bulk-delete / CSV / Excel / PDF / Print for free.
+### Master Module Engine
 
-### Data layer
+A single reusable engine powers modules such as:
 
-`DataContext` is a generic CRUD store persisted to `localStorage`, seeded
-from `constants/seedData.js`. Its `list/create/update/remove` contract
-mirrors what a real REST client would expose, so swapping in the Spring
-Boot API later means changing `DataContext.jsx` only — no consumer changes.
+- Customer
+- Supplier
+- Product
+- Employee
+- Country
+- State
+- City
+- Warehouse
+- Department
+- Designation
 
-### Adding a new Master module
+Adding a new module requires only a configuration object.
 
-```js
-// constants/masterConfigs.js
-myModule: {
-  title: 'My Module', plural: 'My Modules',
-  fields: [{ name: 'name', label: 'Name', type: 'text', required: true }, ...],
-  columns: [{ key: 'name', label: 'Name', sortable: true }, ...],
-}
+---
+
+### Transaction Engine
+
+A reusable transaction engine supports:
+
+- Sales Orders
+- Purchase Orders
+- Invoices
+- Payments
+- Stock Transfers
+- Goods Receipts
+
+All transaction pages share the same reusable architecture.
+
+---
+
+# 📋 Built-in Features
+
+- Add Record
+- Edit Record
+- Delete Record
+- View Record
+- Search
+- Sorting
+- Pagination
+- Bulk Delete
+- CSV Export
+- Excel Export
+- PDF Export
+- Print Support
+- Responsive Tables
+- Validation
+- Reusable Forms
+- Reusable Modals
+- Toast Notifications
+- Confirmation Dialogs
+
+---
+
+# 🔐 Authentication
+
+Demo Accounts
+
+| Role | Email | Password |
+|------|--------|----------|
+| Administrator | admin@nexuserp.com | admin123 |
+| Sales Manager | sales@nexuserp.com | sales123 |
+
+Authentication is currently mocked and structured for seamless migration to a Spring Boot JWT backend.
+
+---
+
+# 🚀 Getting Started
+
+Clone the repository
+
+```bash
+git clone https://github.com/your-username/nexuserp.git
 ```
-Then add a sidebar entry in `constants/menu.js` pointing to `/masters/myModule`.
 
-## Backend integration (next steps)
+Navigate to the project
 
-The frontend is JWT-ready:
-- `AuthContext.login()` is already shaped like a `POST /api/auth/login` call —
-  swap the `setTimeout` mock for an `axios.post` call.
-- `DataContext` can be swapped to call REST endpoints
-  (`GET/POST/PUT/DELETE /api/{module}`) instead of `localStorage`.
-- Protected routes and role data are already wired through `AuthContext`,
-  ready for Spring Security + JWT on the backend.
+```bash
+cd nexuserp
+```
 
-## Notes on scope
+Install dependencies
 
-This is a frontend-only deliverable (no Spring Boot/MySQL server is running).
-`npm install` requires network access — run it locally.
+```bash
+npm install
+```
+
+Start the development server
+
+```bash
+npm start
+```
+
+Create a production build
+
+```bash
+npm run build
+```
+
+Preview the production build
+
+```bash
+npm run preview
+```
+
+---
+
+# 🌟 UI Features
+
+- Modern Enterprise Dashboard
+- Professional Sidebar Navigation
+- Responsive Layout
+- Sticky Navbar
+- Breadcrumb Navigation
+- Animated Components
+- Clean Light Theme
+- Blue & White Design System
+- Smooth Transitions
+- Mobile Friendly
+
+---
+
+# 📌 Roadmap
+
+- Spring Boot Backend
+- MySQL Integration
+- JWT Authentication
+- Role-Based Access Control
+- Inventory Barcode Support
+- Email Notifications
+- File Uploads
+- AWS Deployment
+- Docker Support
+- CI/CD Pipeline
+- Multi-Company Support
+- Multi-Branch Support
+- Audit Logs
+- Activity Logs
+
+---
+
+# 🤝 Contributing
+
+Contributions, feature requests, and improvements are welcome.
+
+1. Fork the repository
+2. Create a new feature branch
+3. Commit your changes
+4. Push the branch
+5. Open a Pull Request
+
+---
+
+# 📄 License
+
+This project is licensed under the **MIT License**.
+
+---
+
+# 👨‍💻 Author
+
+**Soumya Ranjan Sahoo**
+
+Full Stack Developer
+
+- Java
+- Spring Boot
+- React.js
+- AWS
+- MySQL
+
+---
+
+⭐ If you found this project helpful, please consider giving it a **Star** on GitHub.
