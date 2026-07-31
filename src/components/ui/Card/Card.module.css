@@ -1,0 +1,18 @@
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 20px;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+.noPadding { padding: 0; }
+.hoverLift:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+.header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  padding: 18px 20px; border-bottom: 1px solid var(--border);
+}
+.title { font-size: var(--fs-lg); font-weight: 700; }
+.subtitle { font-size: var(--fs-xs); color: var(--text-secondary); margin-top: 2px; }
+.actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }

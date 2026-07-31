@@ -1,0 +1,10 @@
+.wrap { position: relative; display: inline-flex; }
+.tip {
+  position: absolute; z-index: var(--z-dropdown); background: #1E293B; color: #fff;
+  font-size: 11px; font-weight: 600; padding: 5px 9px; border-radius: 6px; white-space: nowrap;
+  pointer-events: none; animation: fadeIn 120ms ease;
+}
+.top { bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); }
+.bottom { top: calc(100% + 8px); left: 50%; transform: translateX(-50%); }
+.left { right: calc(100% + 8px); top: 50%; transform: translateY(-50%); }
+.right { left: calc(100% + 8px); top: 50%; transform: translateY(-50%); }

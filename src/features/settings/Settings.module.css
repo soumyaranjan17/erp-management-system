@@ -1,0 +1,6 @@
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 14px; }
+@media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+.span2 { grid-column: span 2; }
+@media (max-width: 640px) { .span2 { grid-column: span 1; } }
+.formActions { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; justify-content: flex-end; }
+.profileHeader { display: flex; align-items: center; gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }

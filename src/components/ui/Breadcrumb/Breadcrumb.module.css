@@ -1,0 +1,6 @@
+.wrap { display: flex; align-items: center; flex-wrap: wrap; font-size: var(--fs-xs); }
+.segment { display: flex; align-items: center; }
+.link { color: var(--text-secondary); font-weight: 500; }
+.link:hover { color: var(--primary); }
+.current { color: var(--text); font-weight: 600; }
+.sep { margin: 0 4px; color: var(--text-muted); }

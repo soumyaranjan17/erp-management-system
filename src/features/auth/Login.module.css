@@ -1,0 +1,38 @@
+.wrap {
+  min-height: 100vh; display: flex; background: var(--bg);
+}
+.left {
+  flex: 1; display: none; background: linear-gradient(135deg, var(--primary) 0%, #1E3A8A 100%);
+  color: #fff; padding: 60px; flex-direction: column; justify-content: space-between;
+}
+@media (min-width: 900px) { .left { display: flex; } }
+
+.logoRow { display: flex; align-items: center; gap: 10px; font-size: var(--fs-xl); font-weight: 800; }
+.logoMark { width: 40px; height: 40px; border-radius: 10px; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-weight: 800; }
+
+.pitch { max-width: 420px; }
+.pitchTitle { font-size: var(--fs-4xl); font-weight: 800; line-height: 1.2; margin-bottom: 14px; }
+.pitchText { font-size: var(--fs-base); opacity: 0.85; line-height: 1.6; }
+
+.statsRow { display: flex; gap: 32px; }
+.statBlock .num { font-size: var(--fs-2xl); font-weight: 800; }
+.statBlock .label { font-size: var(--fs-xs); opacity: 0.75; }
+
+.right { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.card { width: 100%; max-width: 420px; }
+
+.mobileLogo { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: var(--fs-lg); margin-bottom: 24px; }
+@media (min-width: 900px) { .mobileLogo { display: none; } }
+
+.title { font-size: var(--fs-2xl); font-weight: 800; margin-bottom: 6px; }
+.subtitle { font-size: var(--fs-sm); color: var(--text-secondary); margin-bottom: 26px; }
+
+.form { display: flex; flex-direction: column; gap: 16px; }
+.rowBetween { display: flex; align-items: center; justify-content: space-between; }
+.forgot { font-size: var(--fs-xs); color: var(--primary); font-weight: 600; }
+
+.demoBox {
+  margin-top: 22px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--bg);
+  border: 1px dashed var(--border); font-size: var(--fs-xs); color: var(--text-secondary);
+}
+.demoBox strong { color: var(--text); }

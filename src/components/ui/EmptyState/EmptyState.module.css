@@ -1,0 +1,7 @@
+.wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 56px 20px; gap: 6px; }
+.iconWrap {
+  width: 60px; height: 60px; border-radius: 50%; background: var(--primary-light); color: var(--primary);
+  display: flex; align-items: center; justify-content: center; margin-bottom: 8px;
+}
+.title { font-size: var(--fs-base); color: var(--text); }
+.message { font-size: var(--fs-sm); color: var(--text-secondary); max-width: 320px; margin-bottom: 10px; }

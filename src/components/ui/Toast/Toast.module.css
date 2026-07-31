@@ -1,0 +1,21 @@
+.container {
+  position: fixed; top: 20px; right: 20px; z-index: var(--z-toast);
+  display: flex; flex-direction: column; gap: 10px; max-width: 360px;
+}
+.toast {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--info);
+  border-radius: var(--radius-sm); box-shadow: var(--shadow-lg);
+  padding: 12px 14px; font-size: var(--fs-sm); color: var(--text);
+}
+.success { border-left-color: var(--success); }
+.success svg { color: var(--success); }
+.danger { border-left-color: var(--danger); }
+.danger svg { color: var(--danger); }
+.warning { border-left-color: var(--warning); }
+.warning svg { color: var(--warning); }
+.info svg { color: var(--info); }
+
+.msg { flex: 1; }
+.close { background: none; border: none; color: var(--text-muted); display: flex; padding: 2px; }
+.close:hover { color: var(--text); }

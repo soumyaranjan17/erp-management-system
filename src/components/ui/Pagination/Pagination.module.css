@@ -1,0 +1,16 @@
+.wrap {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  padding: 14px 4px; font-size: var(--fs-xs); color: var(--text-secondary);
+}
+.info strong { color: var(--text); }
+.rows { display: flex; align-items: center; gap: 8px; }
+.select { border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 5px 8px; font-size: var(--fs-xs); background: var(--card); }
+.controls { display: flex; align-items: center; gap: 4px; }
+.btn {
+  display: flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card); color: var(--text-secondary);
+}
+.btn:hover:not(:disabled) { background: #F1F5F9; color: var(--text); }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.pageLabel { padding: 0 6px; white-space: nowrap; }

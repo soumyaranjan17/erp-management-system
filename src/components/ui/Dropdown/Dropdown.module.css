@@ -1,0 +1,19 @@
+.wrap { position: relative; display: inline-block; }
+.menu {
+  position: absolute; top: calc(100% + 6px); z-index: var(--z-dropdown);
+  background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg); padding: 6px; display: flex; flex-direction: column; gap: 1px;
+}
+.right { right: 0; }
+.left { left: 0; }
+
+.item {
+  display: flex; align-items: center; gap: 10px; width: 100%; text-align: left;
+  background: none; border: none; padding: 9px 10px; font-size: var(--fs-sm); color: var(--text);
+  border-radius: 6px; white-space: nowrap;
+}
+.item:hover { background: #F1F5F9; }
+.danger { color: var(--danger); }
+.danger:hover { background: var(--danger-light); }
+
+.divider { height: 1px; background: var(--border); margin: 5px 0; }
